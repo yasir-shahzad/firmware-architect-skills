@@ -19,6 +19,23 @@ Default to the Rule of Zero. For a uniquely owned peripheral delete copying and 
 
 Test doubles must preserve error codes, units, deadlines and output validity. A fake that always succeeds hides lifecycle errors.
 
+## SOLID and DRY in firmware
+
+Use these as review questions, not as goals. Apply one when it removes a real cost of change.
+
+| Principle | Ask | Do not apply when |
+|---|---|---|
+| Single responsibility | Does one module acquire, decide and drive outputs? | Splitting only adds pass-through calls |
+| Open/closed | Does each new device or mode require editing tested code? | The set is small and fixed. Keep the switch |
+| Liskov substitution | Does every implementation keep the same units, errors, blocking time and call context? | There is only one implementation |
+| Interface segregation | Must a simple device stub functions it cannot support? | All users need the whole interface |
+| Dependency inversion | Does policy include vendor headers or registers? | Board code, which exists to know the hardware |
+| DRY | Must one fact or formula be corrected in several places? | Code looks alike but changes for different reasons |
+
+A chain that repeats the same steps for each device often breaks both open/closed and DRY. If only values differ, use one function with a const table. If behavior differs, use a strategy or an ops table. Keep register addresses, scale factors, limits and protocol constants in one authoritative place.
+
+Prefer a little duplication to a shared helper full of flags. Do not merge an ISR path with a task path unless the shared code is safe in both contexts. Measure Flash, RAM and timing before claiming that either form is cheaper.
+
 ## Practice case
 
 A sensor is fixed per board, but two display panels are detected at boot. Should both use virtual interfaces?
