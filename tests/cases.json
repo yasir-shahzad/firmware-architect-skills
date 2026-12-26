@@ -1,0 +1,52 @@
+[
+  {
+    "skill": "fw-architect",
+    "prompt": "Two board variants share a sensor but their UI calls different vendor HALs. Plan a migration.",
+    "acceptance": "Show one board binding per variant, a shared sample contract, UI isolation and a regression test using the same trace on both boards."
+  },
+  {
+    "skill": "fw-oop",
+    "prompt": "A sensor is fixed per board, but two display panels are detected at boot. Should both use virtual interfaces?",
+    "acceptance": "Separate the two binding times, show a direct or template sensor and a runtime panel option, avoid mandatory heap use and explain how to measure Flash."
+  },
+  {
+    "skill": "fw-patterns",
+    "prompt": "The UI needs the latest reading and the logger needs every reading. Should they share one queue?",
+    "acceptance": "Separate latest-value delivery from ordered logging, calculate queue demand from burst and stall assumptions and make loss observable."
+  },
+  {
+    "skill": "fw-memory",
+    "prompt": "A map shows 12 KiB data, 20 KiB bss including an 8 KiB arena, and 4 KiB task stacks allocated from that arena. Compute known RAM.",
+    "acceptance": "Report 32 KiB accounted RAM, avoid adding the arena or task stacks again, and name missing reserves."
+  },
+  {
+    "skill": "fw-drivers",
+    "prompt": "An I2C read times out and its completion arrives after the next request. Design a fix.",
+    "acceptance": "Require confirmed quiescence before buffer reuse, request identity, an invalid sample on error and a delayed-completion test."
+  },
+  {
+    "skill": "fw-realtime",
+    "prompt": "A 1 kHz producer continues during a 12 ms logger stall. Is an eight-entry FIFO sufficient?",
+    "acceptance": "Show at least 12 arrivals for the stated interval, address boundaries and existing backlog, and verify catch-up throughput."
+  },
+  {
+    "skill": "fw-state",
+    "prompt": "A display transfer completes after Cancel and a new Start. Model the transitions.",
+    "acceptance": "Track a generation per transfer, explicitly handle stale Done and specify when the old buffer is released."
+  },
+  {
+    "skill": "fw-reliability",
+    "prompt": "A battery bridge continues returning 88 percent when its upstream bus stops. What must change?",
+    "acceptance": "Track acquisition freshness separately from downstream replies, expose invalidity explicitly, test bus loss and restore, and request the required response threshold."
+  },
+  {
+    "skill": "fw-optimize",
+    "prompt": "An 800 by 480 RGB565 display uses two tightly packed buffers and full updates at 30 Hz. Estimate memory and traffic.",
+    "acceptance": "Calculate 1,536,000 buffer bytes and 23,040,000 payload bytes per second for one transmitted frame per refresh. Identify overhead and measurement needs."
+  },
+  {
+    "skill": "fw-review",
+    "prompt": "A uint16_t length is narrowed to uint8_t before a capacity check, then the original length is copied. Review the change.",
+    "acceptance": "Show a concrete failing case such as 256 bytes into a 32-byte destination, check full width before copy, and test 31, 32, 33 and 256."
+  }
+]
